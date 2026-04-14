@@ -1,0 +1,70 @@
+<div class="page-header">
+  <div class="page-header-inner">
+    <a routerLink="/trains" class="back-link">← Back to Trains</a>
+    <h1>{{ train?.name ?? 'Train Details' }}</h1>
+  </div>
+</div>
+
+<div class="container">
+
+  @if (loading) {
+    <div class="loading">Loading train details...</div>
+  }
+
+  @if (!loading && train) {
+    <div class="detail-card">
+      <div class="detail-hero">
+        <span class="big-emoji">🚄</span>
+        <div>
+          <h2>{{ train.name }}</h2>
+          <span class="badge">{{ train.type ?? 'Express' }}</span>
+        </div>
+      </div>
+
+      <div class="detail-grid">
+        <div class="detail-item">
+          <span class="label">Train ID</span>
+          <span class="value">{{ train.id }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Train Number</span>
+          <span class="value">{{ train.number ?? '—' }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Type</span>
+          <span class="value">{{ train.type ?? 'Express' }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Total Vagons</span>
+          <span class="value">{{ vagons.length }}</span>
+        </div>
+      </div>
+    </div>
+
+    @if (vagons.length > 0) {
+      <div class="vagons-section">
+        <h2 class="section-title">Vagons</h2>
+        <div class="vagons-grid">
+          @for (vagon of vagons; track vagon.id) {
+            <div class="vagon-card">
+              <span class="vagon-icon">🚃</span>
+              <div class="vagon-info">
+                <h3>Vagon {{ vagon.number ?? vagon.id }}</h3>
+                <p>{{ vagon.type ?? 'Standard' }}</p>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  }
+
+  @if (!loading && !train) {
+    <div class="not-found">
+      <span>🚫</span>
+      <p>Train not found.</p>
+      <a routerLink="/trains" class="btn-back">Back to Trains</a>
+    </div>
+  }
+
+</div>

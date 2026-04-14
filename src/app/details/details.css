@@ -1,0 +1,84 @@
+.page-header {
+  background: #0f1923;
+  padding: 4rem 2rem 3rem;
+  border-bottom: 3px solid #e63946;
+  .page-header-inner {
+    max-width: 1200px; margin: 0 auto;
+    .back-link {
+      color: #e63946; text-decoration: none; font-size: 0.9rem;
+      letter-spacing: 1px;
+      &:hover { text-decoration: underline; }
+    }
+    h1 { font-family: 'Georgia', serif; color: #fff; font-size: 2.5rem; margin: 0.5rem 0 0; }
+  }
+}
+
+.container { max-width: 900px; margin: 0 auto; padding: 3rem 2rem; }
+
+.loading { color: #adb5bd; text-align: center; padding: 3rem; font-size: 1.1rem; }
+
+.detail-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 2rem;
+  border: 1px solid #e9ecef;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  margin-bottom: 2rem;
+
+  .detail-hero {
+    display: flex; align-items: center; gap: 1.5rem;
+    margin-bottom: 2rem; padding-bottom: 2rem;
+    border-bottom: 2px solid #f1f3f5;
+    .big-emoji { font-size: 4rem; }
+    h2 { margin: 0 0 0.5rem; font-family: 'Georgia', serif; font-size: 2rem; color: #0f1923; }
+    .badge {
+      background: #e63946; color: #fff; font-size: 0.75rem;
+      padding: 4px 12px; border-radius: 20px; letter-spacing: 1px;
+    }
+  }
+
+  .detail-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1.5rem;
+    .detail-item {
+      display: flex; flex-direction: column; gap: 0.25rem;
+      .label { font-size: 0.75rem; color: #adb5bd; text-transform: uppercase; letter-spacing: 1px; }
+      .value { font-size: 1.1rem; font-weight: 600; color: #0f1923; }
+    }
+  }
+}
+
+.vagons-section {
+  .section-title {
+    font-family: 'Georgia', serif; font-size: 1.5rem; color: #0f1923;
+    margin-bottom: 1.5rem; padding-bottom: 0.75rem;
+    border-bottom: 3px solid #e63946; display: inline-block;
+  }
+}
+
+.vagons-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem;
+}
+
+.vagon-card {
+  background: #fff; border-radius: 8px; padding: 1.25rem;
+  display: flex; align-items: center; gap: 1rem;
+  border: 1px solid #e9ecef; box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  transition: transform 0.2s;
+  &:hover { transform: translateY(-3px); }
+  .vagon-icon { font-size: 1.8rem; }
+  .vagon-info {
+    h3 { margin: 0 0 0.2rem; font-family: 'Georgia', serif; font-size: 0.95rem; color: #0f1923; }
+    p { margin: 0; color: #adb5bd; font-size: 0.8rem; }
+  }
+}
+
+.not-found {
+  text-align: center; padding: 4rem 2rem;
+  span { font-size: 3rem; display: block; margin-bottom: 1rem; }
+  p { color: #6c757d; margin-bottom: 1.5rem; }
+  .btn-back {
+    background: #e63946; color: #fff; padding: 0.8rem 2rem;
+    border-radius: 6px; text-decoration: none;
+    &:hover { background: #c1121f; }
+  }
+}

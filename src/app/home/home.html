@@ -1,0 +1,73 @@
+
+<section class="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-sub">Georgia Railway System</p>
+    <h1 class="hero-title">Travel <span>Across</span><br>The Country</h1>
+    <p class="hero-desc">Book your train tickets, explore departures, and travel comfortably across Georgia's rail network.</p>
+    <div class="hero-actions">
+      <a routerLink="/departures" class="btn-primary">View Departures</a>
+      <a routerLink="/tickets" class="btn-outline">My Tickets</a>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stat">
+    <span class="stat-num">{{ stations.length }}</span>
+    <span class="stat-label">Stations</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">{{ trains.length }}</span>
+    <span class="stat-label">Trains</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">{{ departures.length }}+</span>
+    <span class="stat-label">Departures</span>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">Upcoming Departures</h2>
+  <div class="departures-grid">
+    @for (dep of departures; track dep.id) {
+      <div class="dep-card">
+        <div class="dep-route">
+          <span class="station">{{ dep.fromStationId ?? 'Station A' }}</span>
+          <span class="arrow">→</span>
+          <span class="station">{{ dep.toStationId ?? 'Station B' }}</span>
+        </div>
+        <div class="dep-info">
+          <span class="dep-time">🕐 {{ dep.departureTime }}</span>
+          <span class="dep-price">{{ dep.price ? ('$' + dep.price) : 'N/A' }}</span>
+        </div>
+        <a routerLink="/tickets" class="btn-book">Book Now</a>
+      </div>
+    }
+    @empty {
+      <p class="empty">Loading departures...</p>
+    }
+  </div>
+  <div class="section-more">
+    <a routerLink="/departures" class="btn-outline">See All Departures</a>
+  </div>
+</section>
+
+<section class="trains-section">
+  <h2 class="section-title">Our Fleet</h2>
+  <div class="trains-grid">
+    @for (train of trains; track train.id) {
+      <div class="train-card" [routerLink]="['/trains', train.id]">
+        <div class="train-icon">🚄</div>
+        <div class="train-info">
+          <h3>{{ train.name }}</h3>
+          <p>{{ train.number ?? ('#' + train.id) }}</p>
+          <span class="train-type">{{ train.type ?? 'Express' }}</span>
+        </div>
+      </div>
+    }
+    @empty {
+      <p class="empty">Loading trains...</p>
+    }
+  </div>
+</section>
